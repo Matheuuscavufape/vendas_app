@@ -1,0 +1,31 @@
+name: vendas_app
+description: "A new Flutter project."
+publish_to: 'none'
+version: 1.0.0+1
+
+environment:
+  sdk: ^3.10.4
+dependencies:
+  flutter:
+    sdk: flutter
+  cupertino_icons: ^1.0.8
+  provider: ^6.1.5+1
+  uuid: ^4.5.3
+  intl: ^0.20.3
+  flutter_staggered_animations_plus: ^1.0.2
+  cbl: ^3.6.0+2
+  cbl_flutter: ^3.3.5
+  cbl_flutter_ce: ^3.5.1
+  cached_network_image_ce: ^4.9.0
+  flutter_slidable: ^4.0.3
+  reel_text: ^0.4.1
+
+dev_dependencies:
+  integration_test:
+    sdk: flutter
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^6.0.0
+  mocktail: ^1.0.5
+flutter:
+  uses-material-design: true
