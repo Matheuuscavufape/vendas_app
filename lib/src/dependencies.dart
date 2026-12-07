@@ -2,6 +2,7 @@ import 'package:cbl_flutter/cbl_flutter.dart';
 import 'package:flutter/widgets.dart';
 import 'package:provider/provider.dart';
 import 'package:provider/single_child_widget.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 import 'package:vendas_app/src/data/datasources/local/category/category_couchbase_local_datasource.dart';
 import 'package:vendas_app/src/data/datasources/local/client/client_couchbase_local_datasource.dart';
 import 'package:vendas_app/src/data/datasources/local/order/order_couchbase_local_datasource.dart';
@@ -17,12 +18,15 @@ import 'package:vendas_app/src/features/order/order_viewmodel.dart';
 import 'package:vendas_app/src/features/product/product_viewmodel.dart';
 import 'package:vendas_app/src/features/settings/settings_viewmodel.dart';
 import 'package:vendas_app/src/services/couchbase_service.dart';
+import 'package:vendas_app/src/services/settings_service.dart';
 
 class AppDependencies {
   static late CouchbaseService couchbaseService;
+  static late SettingsService settingsService;
 
   static Future<void> initialize() async {
     WidgetsFlutterBinding.ensureInitialized();
+    settingsService = SettingsService(await SharedPreferences.getInstance());
     await CouchbaseLiteFlutter.init();
 
     couchbaseService = CouchbaseService();
@@ -59,7 +63,7 @@ class AppDependencies {
         create: (_) => CartViewModel(orderRepository),
       ),
       ChangeNotifierProvider(
-        create: (_) => SettingsViewModel(),
+        create: (_) => SettingsViewModel(settingsService),
       ),
     ];
   }

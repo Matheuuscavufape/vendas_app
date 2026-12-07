@@ -39,6 +39,11 @@ Clientes, produtos, categorias e pedidos são armazenados localmente com
 Couchbase Lite. A inicialização do banco acontece antes da execução do
 aplicativo.
 
+A preferência de tema é mantida em memória pelo `SettingsViewModel` e salva
+localmente com Shared Preferences. Ao iniciar, o aplicativo recupera a escolha
+antes de exibir a interface; sem uma preferência salva, utiliza o modo claro.
+O menu lateral e todas as telas compartilham a mesma instância pelo Provider.
+
 O projeto também mantém DataSources em memória para testes automatizados e
 previews de widgets.
 
@@ -57,7 +62,7 @@ previews de widgets.
 
 ```bash
 flutter pub get
-flutter run
+flutter run -d windows
 ```
 
 ## Verificação

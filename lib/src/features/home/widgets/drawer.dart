@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:flutter/services.dart';
 import 'package:provider/provider.dart';
 import 'package:vendas_app/src/features/settings/settings_viewmodel.dart';
 
@@ -62,8 +61,17 @@ class CustomDrawer extends StatelessWidget {
               isDarkMode ? Icons.dark_mode : Icons.light_mode,
             ),
             value: isDarkMode,
-            onChanged: (value) {
-              context.read<SettingsViewModel>().toggleTheme();
+            onChanged: (value) async {
+              try {
+                await context.read<SettingsViewModel>().setDarkMode(value);
+              } catch (_) {
+                if (!context.mounted) return;
+                ScaffoldMessenger.of(context).showSnackBar(
+                  const SnackBar(
+                    content: Text('O tema foi alterado, mas não foi possível salvar a preferência.'),
+                  ),
+                );
+              }
             },
           ),
         ],
